@@ -150,6 +150,51 @@ PyBullet can struggle to read or correctly calculate collisions for complex high
 
 If you encounter visualization glitches, missing hand parts, or broken physics inside PyBullet, convert the original hand meshes to .obj format and ensure your local URDF paths point to the new .obj files under assets/meshes/.
 
+#### STEP 1 — Install minimal converter tools
+
+Inside your venv:
+
+> pip install trimesh pygltflib
+
+Install assimp:
+
+> sudo apt install assimp-utils -y
+
+#### STEP 2 — Convert GLB → OBJ
+
+Go to visual mesh folder:
+
+> cd ~/ros2_inspirehand/src/inspire_hand_description/urdf/meshes/visual
+
+Run:
+
+> for f in *.glb; do
+>     assimp export "$f" "${f%.glb}.obj"
+> done
+
+#### STEP 3 — Verify conversion
+> ls *.obj
+
+You should now see:
+
+right_base_link.obj
+right_index_proximal.obj
+
+
+#### STEP 4 — Replace .glb with .obj in URDF
+
+Go:
+
+> cd ~/ros2_inspirehand/src/inspire_hand_description/urdf
+
+Run:
+
+> sed -i 's/\.glb/\.obj/g' inspire_hand_right.urdf
+
+#### STEP 5 — Run PyBullet
+> cd ~/ros2_inspirehand/pybullet_hand
+> python pybullet_control.py
+
 ###  Mesh path issues
 
 Ensure URDF uses:
