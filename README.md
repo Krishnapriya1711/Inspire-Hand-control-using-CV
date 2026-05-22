@@ -7,6 +7,8 @@ It supports:
 - Real-time webcam → robot hand mapping
 - PyBullet simulation of Inspire Hand URDF
 
+## Download the zip file here - https://wormhole.app/bbbyEW#nW2Jp5qx55gmSl0BB1OnJQ
+
 ---
 
 ## Preview
