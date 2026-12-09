@@ -237,4 +237,5 @@ In particular, Inspire Hand URDF & meshes:
 
 
 A flowchart of the project from Gitdiagram
+<img width="5412" height="4713" alt="diagram (1)" src="https://github.com/user-attachments/assets/76cd073f-1119-49fe-903d-72a9259b1958" />
 
